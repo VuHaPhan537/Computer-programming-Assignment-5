@@ -1,0 +1,39 @@
+#1 Your university uses course codes that consist of 2-3 uppercase letters, followed by 3 digits (e.g., "TEC001", "AU006"). Write a function that returns True if a given string matches this format and False otherwise.
+import re
+
+def valid_course_code(code: str) -> bool:
+    pattern = r'^[A-Z]{2,3}[0-9]{3}$'
+    
+    if re.match(pattern, code):
+        return True
+    else:
+        return False
+#2 Web colors are often written in hexadecimal format: a # followed by exactly 6 characters (digits 0-9 or letters A-F, case insensitive). Write a function that checks if a given string is a valid hex color or not.
+import re
+
+def is_hex_color(color: str) -> bool:
+    pattern = r'^#[0-9A-Fa-f]{6}$'
+    
+    if re.match(pattern, color):
+        return True
+    else:
+        return False
+#3 Write a function that will find all numbers in a given paragraph, then calculate the sum of all numbers you've found.
+import re
+
+def sum_numbers_in_text(text: str) -> int:
+    numbers = re.findall(r'\d+', text)   # find all numbers
+    total = 0
+    
+    for num in numbers:
+        total += int(num)                # convert to int and add
+    
+    return total
+#4 For privacy reasons, you need to hide phone numbers in a document. Write a function that replaces any sequence of 10 digits or those that starts with "+84" with the string [REDACTED].
+import re
+
+def hide_phone_numbers(text: str) -> str:
+    pattern = r'(\+84\d+|\d{10})'
+    result = re.sub(pattern, "[REDACTED]", text)
+    return result
+#5 Write a program that asks the user how many random points to generate, and then calculates the approximate value of pi using the method explained above. At the end, the program prints out the approximation of pi to the user. (Note that it is easy to test if a point falls inside circle A by testing if it fulfills the inequation x^2+y^2<1.
